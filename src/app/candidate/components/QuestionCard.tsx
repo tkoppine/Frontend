@@ -96,7 +96,7 @@ export default function QuestionCard({ question }: { question: Question }) {
         className="mt-3 px-4 py-2 bg-blue-500 text-white rounded"
         onClick={handleSubmit}
       >
-        Run / Submit
+        Submit
       </button>
 
       {loading && (
