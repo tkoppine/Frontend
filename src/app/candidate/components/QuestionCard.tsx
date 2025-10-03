@@ -12,10 +12,18 @@ interface Question {
   signature: string;
 }
 
+interface Result {
+  passedTestCases: number;
+  totalTestCases: number;
+  status: "success" | "partial" | "failure";
+  executionTime: number;
+  message?: string;
+}
+
 export default function QuestionCard({ question }: { question: Question }) {
   const [code, setCode] = useState(question.signature);
   const [language, setLanguage] = useState("java");
-  const [result, setResult] = useState<any | null>(null);
+  const [result, setResult] = useState<Result | null>(null);
   const [loading, setLoading] = useState(false);
 
   const handleLanguageChange = async (
