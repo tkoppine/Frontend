@@ -1,28 +1,29 @@
-# ---------- Build Stage ----------
-FROM node:18-alpine AS builder
+# Development Stage
+# Use a standard Node image for quick installs and easy debugging.
+FROM node:18-alpine
+
+# Set the working directory
 WORKDIR /app
 
+# Copy package files first to leverage Docker's cache.
+# If these don't change, the 'yarn install' step will be skipped.
 COPY package.json yarn.lock ./
-RUN yarn install --frozen-lockfile
 
+# Install all dependencies (dev, production, etc.) for development
+# Using regular 'yarn install' is fine for dev.
+RUN yarn install
+
+# Copy the rest of the application source code
 COPY . .
 
-RUN yarn build
-
-# ---------- Runtime Stage ----------
-FROM node:18-alpine AS runner
-WORKDIR /app
-
-ENV NODE_ENV=production
-ENV PORT=3000
-
-COPY --from=builder /app/package.json ./package.json
-COPY --from=builder /app/yarn.lock ./yarn.lock
-COPY --from=builder /app/.next ./.next
-COPY --from=builder /app/public ./public
-
-RUN yarn install --frozen-lockfile --production
-
+# Expose the development port (e.g., Next.js dev server default is 3000)
+# This is often used with hot-reloading.
 EXPOSE 3000
 
-CMD ["yarn", "start"]
+# Add startup script
+COPY start.sh /app/start.sh
+RUN chmod +x /app/start.sh
+
+# Set a command to run your development server.
+# For many Node apps (like Next.js), this is 'yarn dev' or 'npm run dev'.
+CMD ["/app/start.sh"]

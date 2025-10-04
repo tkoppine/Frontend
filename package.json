@@ -12,6 +12,7 @@
     "@monaco-editor/react": "^4.7.0",
     "axios": "^1.12.2",
     "next": "15.5.4",
+    "next-runtime-env": "^3.3.0",
     "react": "19.1.0",
     "react-dom": "19.1.0"
   },

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Editor from "@monaco-editor/react";
 import axios from "axios";
-
+import { env } from "next-runtime-env";
 interface Question {
   questionId: number;
   title: string;
@@ -34,7 +34,9 @@ export default function QuestionCard({ question }: { question: Question }) {
 
     try {
       const res = await axios.get(
-        `${process.env.NEXT_PUBLIC_API_URL}/questions/${question.questionId}?language=${newLang}`
+        `${env("NEXT_PUBLIC_API_URL")}/questions/${
+          question.questionId
+        }?language=${newLang}`
       );
       setCode(res.data.signature);
     } catch (err) {
@@ -61,7 +63,7 @@ export default function QuestionCard({ question }: { question: Question }) {
       const interval = setInterval(async () => {
         try {
           const r = await axios.get(
-            `${process.env.NEXT_PUBLIC_API_URL}/results/${jobId}`
+            `${env("NEXT_PUBLIC_API_URL")}/results/${jobId}`
           );
           if (r.status === 200) {
             setResult(r.data);
